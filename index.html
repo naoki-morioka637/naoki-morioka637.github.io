@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    font-family: Helvetica, Arial, sans-serif;
+    color: white;
+}
+
+/* ヘッダー */
+header {
+    text-align: center;
+    padding: 120px 20px 60px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* 説明文 */
+.intro {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    opacity: 0.65;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sub {
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.45;
+    margin-bottom: 160px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ギャラリー */
+.gallery {
+    max-width: 520px;
+    margin: 0 auto 200px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 180px;
+    padding: 0 20px;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    display: block;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+    opacity: 0.85;
+}
+
+/* モーダル */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+}
+
+.modal img {
+    display: block;
+    max-width: 85%;
+    max-height: 85%;
+    margin: 5% auto;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.4;
+    padding-bottom: 80px;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false;">
+
+<header>
+森岡なおき– Iron Worksーstudio ツチオト
+</header>
+
+<div class="intro">
+    鉄の鍛造による門扉・手摺・オブジェ制作<br>
+    個人住宅・店舗空間の特注制作を承ります
+</div>
+
+<div class="sub">
+    空間や暮らしに寄り添うかたちで制作しています
+</div>
+
+<div class="gallery">
+    <img src="work01.jpg" onclick="openModal(this)">
+    <img src="work02.jpg" onclick="openModal(this)">
+    <img src="work03.jpg" onclick="openModal(this)">
+    <img src="work04.jpg" onclick="openModal(this)">
+    <img src="work05.jpg" onclick="openModal(this)">
+</div>
+
+<footer>
+    Contact：jh637cia81040@yahoo.co.jp
+</footer>
+
+<div id="modal" class="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+
+<script>
+function openModal(img) {
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("modalImg").src = img.src;
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
